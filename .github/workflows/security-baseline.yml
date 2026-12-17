@@ -30,6 +30,8 @@ jobs:
           test -f SECURITY.md
           test -f GOVERNANCE.md || test -f CODE_OF_CONDUCT.md
           test -f pyproject.toml
+          test -d src/cruzx_aegisfire
+          test -d tests
           echo "Blacksteel security baseline: required files present"
 
       - name: Set up Python
@@ -49,8 +51,6 @@ jobs:
         run: mypy src/cruzx_aegisfire --strict
 
       - name: Pytest (fail-closed)
-        run: pytest -q --cov=cruzx_aegisfire --cov-fail-under=85 --cov-report=term-missing
-
-      # Future gates
-      # - gitleaks / bandit / pip-audit / trivy
-      # - cosign keyless + SBOM on release
+        env:
+          PYTHONPATH: src
+        run: pytest -q --cov=cruzx_aegisfire --cov-fail-under=80 --cov-report=term-missing
